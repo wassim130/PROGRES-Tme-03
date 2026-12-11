@@ -1,0 +1,73 @@
+# First prompts and session summaries
+
+### Prompt 1
+j'ai un exercice sur les données dvf je dois charger le fichier de paris 2024 avec pandas depuis le lien sans le telecharger sur mon pc tu peux me montrer comment faire ?
+
+**Session summary :**  
+On a commencé par importer pandas et lire directement le fichier gzip avec read_csv. On a affiché le nombre de lignes et les types de mutations.
+
+### Prompt 2
+pour compter les ventes je fais juste ventes = df[df["nature_mutation"] == "Vente"] ? et comment je compte les ventes sans avoir des doublons ?
+
+**Session summary :**  
+On a utilisé le filtre sur nature_mutation puis nunique() pour compter les identifiants de mutation uniques.
+
+### Prompt 3
+maintenant pour le prix au m2 je dois garder les appartements avec un seul appartement dans la mutation et enlever ceux ou y a une maison ou un local commercial. je vois pas trop comment faire ca
+
+**Session summary :**  
+On a utilisé groupby et size pour compter les appartements par mutation, puis difference pour exclure les mutations qui contiennent aussi une maison ou un local commercial.
+
+### Prompt 4
+j'ai pas trop compris cette partie avec .index et difference tu peux m'expliquer simplement ce que ca fait ?
+
+**Session summary :**  
+On a expliqué comment récupérer les identifiants des mutations qui respectent les conditions et retirer ceux qui ne correspondent pas.
+
+### Prompt 5
+pour le calcul du prix au m2 je divise bien valeur_fonciere par surface_reelle_bati ? et faut faire quoi pour les surfaces a 0 et les valeurs manquantes ?
+
+**Session summary :**  
+On a ajouté les filtres pour supprimer les données invalides, calculé le prix au mètre carré et retiré les valeurs extrêmes.
+
+### Prompt 6
+j'obtiens 9608 euros le m2 pour paris. je dois aussi afficher le prix pour chaque arrondissement avec le nombre de ventes. comment je peux faire ?
+
+**Session summary :**  
+On a utilisé groupby et agg pour obtenir le nombre de ventes et la médiane de chaque arrondissement. On a aussi vérifié si les résultats étaient cohérents.
+
+### Prompt 7
+pour la question 3 le fichier concerne toute la france en 2025 et fait environ 100 mo. faut pas le charger entièrement en memoire. comment je peux le lire petit a petit avec chunksize ?
+
+**Session summary :**  
+On a mis en place une lecture par blocs de 200 000 lignes en sélectionnant uniquement les colonnes utiles. On a ajouté les mesures du temps et de la mémoire avec time et tracemalloc.
+
+### Prompt 8
+mais si une meme mutation se trouve dans deux blocs différents elle va etre comptee deux fois non ? on peut utiliser un set pour garder les id deja traites ?
+
+**Session summary :**  
+On a ajouté un set pour mémoriser les identifiants déjà traités et éviter de compter plusieurs fois la même mutation.
+
+### Prompt 9
+j'ai une erreur sur isin(precedents) quand je lance le code. je suis sur python 3.14. y a pas une autre facon de faire la meme chose ?
+
+**Session summary :**  
+On a rencontré un problème de compatibilité lors de la comparaison des identifiants. On a remplacé isin par une vérification avec une liste de booléens pour contourner l'erreur.
+
+### Prompt 10
+derniere question je dois convertir le fichier en parquet et comparer la taille et le temps de lecture. je peux faire ca avec pyarrow ? sachant que le fichier est assez gros je veux pas tout charger en memoire
+
+**Session summary :**  
+On a utilisé PyArrow avec ParquetWriter pour convertir le CSV progressivement, bloc par bloc, sans conserver tout le fichier en mémoire.
+
+### Prompt 11
+maintenant comment je compare le temps de lecture ? je dois lire les memes colonnes dans le csv et le parquet c'est ca ?
+
+**Session summary :**  
+On a mesuré séparément le temps de lecture des mêmes colonnes dans les deux formats et comparé le nombre de lignes obtenues.
+
+### Prompt 12
+voila mes resultats le csv fait 98 mo et parquet 135 mo. par contre parquet se lit en 0.59 secondes contre 3.15 pour csv. c'est normal qu'il soit plus rapide mais plus lourd ?
+
+**Session summary :**  
+On a expliqué la différence entre les deux formats. Parquet permet une lecture plus rapide des colonnes, mais la taille du fichier dépend notamment de la compression utilisée.
