@@ -1,0 +1,36 @@
+Prompt 1
+Moi :
+je t'envoie l'enonce complet de l'exercice 5, lis le bien et aide moi a comprendre ce qu'on doit faire avant de commencer le code
+
+Réponse :
+L'exercice demande de créer une fonction download() qui télécharge un fichier sans le télécharger plusieurs fois, utilise un User-Agent, télécharge progressivement le contenu et recommence en cas d'erreur 429 ou 5xx.
+Prompt 2
+Moi :
+comment je peux faire une fonction qui gere les erreurs 429 et 5xx et qui attend de plus en plus longtemps avant de refaire la requete ?
+
+Réponse :
+On peut créer une fonction _requete() avec une boucle de tentatives. Le délai augmente avec base_delay * 2 ** (essai - 1). On vérifie aussi le header Retry-After s'il est présent.
+Prompt 3
+Moi :
+maintenant pour download comment je verifie si le fichier existe deja sur mon pc sans devoir le telecharger encore une fois ?
+
+Réponse :
+On utilise Path.exists() pour vérifier si le fichier existe, puis une requête HEAD pour récupérer sa taille. Si elle correspond à la taille du fichier local, on ne le télécharge pas.
+Prompt 4
+Moi :
+et pour telecharger un gros fichier sans le charger entierement dans la memoire je dois faire comment ?
+
+Réponse :
+Il faut utiliser stream=True avec iter_content() pour télécharger le fichier par blocs. On peut écrire les blocs dans un fichier temporaire, puis le remplacer par le fichier final une fois le téléchargement terminé.
+Prompt 5
+Moi :
+comment je peux tester que les nouvelles tentatives fonctionnent avec httpbin ? parce que des fois j'ai directement 200 et je vois pas les tentatives
+
+Réponse :
+L'URL fournie par l'énoncé renvoie aléatoirement 200 ou 429. On peut donc répéter le test plusieurs fois en supprimant le fichier précédent pour forcer une nouvelle requête. Cela permet d'observer les nouvelles tentatives et l'abandon après le nombre maximal d'essais.
+Prompt 6
+Moi :
+pour la derniere partie je peux reprendre le filtrage de l'exercice 4 et l'appliquer aux 8 departements ? je veux afficher le nombre d'appartements et la mediane du prix au m2 pour chacun
+
+Réponse :
+Oui, tu peux reprendre la méthode de filtrage de l'exercice 4 dans une fonction mediane_m2(), puis parcourir les huit fichiers téléchargés pour calculer les résultats et les afficher dans un DataFrame.
